@@ -1,2 +1,62 @@
-# agentcost
-Open-source LLM cost observability. Track OpenAI, Anthropic, Gemini and LangChain spend per agent, workflow and step.
+# AgentCost
+
+**Open-source LLM cost observability. Every model call attributed to the agent, workflow and step that made it.**
+
+[Website](https://agentcost.tech) · [Docs](https://agentcost.tech/docs) · [Live demo](https://agentcost.tech/demo) · [PyPI](https://pypi.org/project/agentcost/) · [Changelog](https://agentcost.tech/changelog)
+
+AgentCost is a Python SDK, a FastAPI backend and a Next.js dashboard. Add two lines to your application and every OpenAI, Anthropic, Gemini and LangChain call is recorded with model, tokens, cost and latency, then attributed to the agent that made it. Use the free hosted cloud at [agentcost.tech](https://agentcost.tech) or self-host the whole stack. Everything is MIT licensed.
+
+## Quick start
+
+```bash
+pip install agentcost
+```
+
+```python
+from agentcost import track_costs
+
+track_costs.init(api_key="your_api_key", project_id="my-project")
+
+# Your existing code is unchanged. These calls are now tracked.
+from openai import OpenAI
+client = OpenAI()
+client.chat.completions.create(model="gpt-4o", messages=[{"role": "user", "content": "Hello!"}])
+```
+
+Get an API key by creating a free account at [agentcost.tech](https://agentcost.tech/auth/register). Full setup guide: [agentcost.tech/docs/sdk](https://agentcost.tech/docs/sdk).
+
+## What it does
+
+- **Per-agent attribution.** Tag calls by agent with a context manager and see which agent spent the money.
+- **Workflow tracing.** Wrap a multi-step run to get cost per run, per step and per tool, and find loops.
+- **Zero code changes.** The SDK instruments the OpenAI, Anthropic, Gemini and LangChain clients in-process. Sync, async and streaming are all captured.
+- **Accurate tokens and cost.** Provider-reported usage when available, pricing for 3,500+ models across 50+ providers.
+- **Pre-deployment analysis.** `agentcost analyze` reads a codebase, estimates the token load per run and flags oversized prompts, repeated work and unbounded loops, entirely offline.
+- **Dashboard.** Spend by agent, workflow and model, cost forecasting, budgets, and an optimizer that suggests cheaper models.
+- **MCP server.** Query your cost data from Claude, Cursor and other MCP clients. See [agentcost.tech/docs/mcp](https://agentcost.tech/docs/mcp).
+
+## Repositories
+
+| Repository | What it is |
+|---|---|
+| [agentcost-sdk](https://github.com/agentcost-ai/agentcost-sdk) | Python SDK published to PyPI as `agentcost` |
+| [agentcost-backend](https://github.com/agentcost-ai/agentcost-backend) | FastAPI backend: event ingestion, cost attribution, analytics, budgets |
+| [agentcost-dashboard](https://github.com/agentcost-ai/agentcost-dashboard) | Next.js dashboard and the agentcost.tech website |
+
+## Self-hosting
+
+The backend ships with a Dockerfile and a Docker Compose file. Point the SDK at your own instance with `base_url` and nothing leaves your environment.
+
+```python
+track_costs.init(api_key="...", project_id="...", base_url="https://your-backend")
+```
+
+Instructions are in the [backend README](https://github.com/agentcost-ai/agentcost-backend#readme).
+
+## Compare
+
+[AgentCost vs Helicone](https://agentcost.tech/compare/helicone) · [AgentCost vs Langfuse](https://agentcost.tech/compare/langfuse) · [AgentCost vs LiteLLM](https://agentcost.tech/compare/litellm)
+
+## License
+
+MIT. See [LICENSE](LICENSE).
