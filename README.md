@@ -25,8 +25,22 @@ client.chat.completions.create(model="gpt-4o", messages=[{"role": "user", "conte
 
 Get an API key by creating a free account at [agentcost.tech](https://agentcost.tech/auth/register). Full setup guide: [agentcost.tech/docs/sdk](https://agentcost.tech/docs/sdk).
 
+### Coding agents: Claude Code, Codex, Antigravity
+
+No code at all. The same package reads the session logs these tools already keep:
+
+```bash
+agentcost sync --dry-run                          # see what would be sent; no key needed
+agentcost connect claude-code --api-key sk_...     # then syncs itself after every turn
+agentcost connect claude-code --enforce            # and block what your guardrails forbid
+```
+
+Run `agentcost` on its own to list every command. Guide: [agentcost.tech/docs/coding-agents](https://agentcost.tech/docs/coding-agents).
+
 ## What it does
 
+- **Coding agents.** Cost per session, model, tool and developer for Claude Code, Codex and Antigravity, from one command per machine or from OpenTelemetry for a whole organisation. Usage on a subscription is shown at its API value and kept out of your budget.
+- **Guardrails that block.** Declare which tools an agent may use and what one run may cost; a connected coding agent is refused before the call runs, not reported afterwards.
 - **Per-agent attribution.** Tag calls by agent with a context manager and see which agent spent the money.
 - **Workflow tracing.** Wrap a multi-step run to get cost per run, per step and per tool, and find loops.
 - **Zero code changes.** The SDK instruments the OpenAI, Anthropic, Gemini and LangChain clients in-process. Sync, async and streaming are all captured.
