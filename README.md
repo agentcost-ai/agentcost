@@ -15,7 +15,7 @@ pip install agentcost
 ```python
 from agentcost import track_costs
 
-track_costs.init(api_key="your_api_key", project_id="my-project")
+track_costs.init(api_key="your_api_key", project_id="your_project_uuid")
 
 # Your existing code is unchanged. These calls are now tracked.
 from openai import OpenAI
@@ -23,7 +23,7 @@ client = OpenAI()
 client.chat.completions.create(model="gpt-4o", messages=[{"role": "user", "content": "Hello!"}])
 ```
 
-Get an API key by creating a free account at [agentcost.tech](https://agentcost.tech/auth/register). Full setup guide: [agentcost.tech/docs/sdk](https://agentcost.tech/docs/sdk).
+Copy the API key and project UUID from your [AgentCost dashboard](https://agentcost.tech/auth/register). See the [SDK setup guide](https://agentcost.tech/docs/sdk).
 
 ### TypeScript / JavaScript
 
