@@ -20,7 +20,7 @@ track_costs.init(api_key="your_api_key", project_id="your_project_uuid")
 # Your existing code is unchanged. These calls are now tracked.
 from openai import OpenAI
 client = OpenAI()
-client.chat.completions.create(model="gpt-4o", messages=[{"role": "user", "content": "Hello!"}])
+client.chat.completions.create(model="gpt-5.5", messages=[{"role": "user", "content": "Hello!"}])
 ```
 
 Copy the API key and project UUID from your [AgentCost dashboard](https://agentcost.tech/auth/register). See the [SDK setup guide](https://agentcost.tech/docs/sdk).
@@ -46,6 +46,7 @@ Also Anthropic, Google Gen AI, LangChain.js and the Vercel AI SDK. Guide: [agent
 No code at all. The same package reads the session logs these tools already keep:
 
 ```bash
+agentcost pr                                      # what this branch's pull request cost; no account
 agentcost sync --dry-run                          # see what would be sent; no key needed
 agentcost connect claude-code --api-key sk_...     # then syncs itself after every turn
 agentcost connect claude-code --enforce            # and block what your guardrails forbid
